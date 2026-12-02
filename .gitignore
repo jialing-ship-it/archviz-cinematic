@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# media and run outputs are never committed; examples ship records only
+media/
+output/
+work/
+*.mp4
+*.mov
+*.png
+*.jpg
