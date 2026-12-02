@@ -18,17 +18,17 @@
 
 ## Fitting an unusual format
 
-Example: an ultra-wide 3584×960 display source in a 3840×2160 canvas.
+**Synthetic, illustrative dimensions** (not taken from any project): two non-standard display formats fitted into a 3840×2160 generation canvas.
 
 | Source | Picture inside the canvas | Bars | Share of generated pixels that are picture |
 |---|---|---|---|
-| 3584×960 | 3840×1028 | 566 px top and bottom | about 48 % |
-| 1408×960 | 3168×2160 | 336 px left and right | about 83 % |
+| 2800×900 (ultra-wide) | 3840×1234 | 463 px top and bottom | about 57 % |
+| 1100×900 (narrow) | 2640×2160 | 600 px left and right | about 69 % |
 
-This is a real cost of working with fixed-ratio video models: on the ultra-wide format more than half the canvas is black. Models may also paint into bars, so delivery copies force them to black and screening checks them. To return to the display format, remove the bars and scale down:
+The method is: source proportion, fit, pad, generation canvas, reversible display crop. It has a real cost with fixed-ratio video models: the further the display format is from the canvas, the more of the generated picture is black. Models may also paint into bars, so delivery copies force them to black and screening checks them. To return to the display format, remove the bars and scale down:
 
 ```bash
-python -m scripts.media.containerize 3584 960
+python -m scripts.media.containerize 2800 900
 ```
 
 The printed `screen_filter` is the ffmpeg filter that does it. It trims a pixel or two rather than stretching.

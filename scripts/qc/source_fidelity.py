@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Analysis-only comparison of a clip with its source image. It never writes or alters a clip.
 
-  python -m scripts.qc.source_fidelity clip.mp4 source.png [--bar-height 566] [--out report.json]
+  python -m scripts.qc.source_fidelity clip.mp4 source.png [--bar-height N] [--out report.json]
 
 Two separate questions, because a clip can be perfectly steady and still have redrawn the building:
   A. Source to first and last frame: was the supplied picture preserved, or regenerated and sharpened?

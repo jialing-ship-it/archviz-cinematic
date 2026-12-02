@@ -1,4 +1,4 @@
-shot_id: transit_stairs_01
+shot_id: synthetic_stairs_01
 version: 1
 intent:
   goal: believable movement on a stair or escalator
@@ -6,8 +6,8 @@ source:
   file: synthetic_container.png
   width: 3840
   height: 2160
-  sha256: 1cef27d3197e5cb248c02a8faccf4b2a577902f4e2e476de2f02c8a4a86ab0f4
-  prepared_by: synthetic drawing, letterboxed from an ultra-wide 3584x960 canvas
+  sha256: 1af244f4b0ce8824e6288d7447b47054b16528834b51669515d4b4163ce8f452
+  prepared_by: synthetic drawing with illustrative dimensions, letterboxed from an ultra-wide format
 protected:
   - architectural geometry
   - camera composition

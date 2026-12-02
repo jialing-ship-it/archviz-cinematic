@@ -87,7 +87,7 @@ class RunRecord(unittest.TestCase):
         failed["status"], failed["outputs"] = "failed", {"raw": None, "delivery": None}
         s = ledger.summarize([usd, credit, failed])
         self.assertEqual(set(s), {"usd", "credits"})
-        self.assertEqual((s["usd"]["charged"], s["usd"]["charged_without_completion"]), (7.84, 3.92))
+        self.assertEqual((s["usd"]["charged"], s["usd"]["charged_without_completion"]), (5.1, 2.55))
         self.assertEqual((s["credits"]["charged"], s["credits"]["unknown_charges"]), (0.0, 1))
 
 

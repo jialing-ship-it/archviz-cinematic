@@ -1,5 +1,5 @@
-shot_id: hero_object_01
-run_id: run-hero_object_01-01
+shot_id: synthetic_push_01
+run_id: run-synthetic_push_01-01
 technical_screen:
   status: fail
   report: screening-report.json

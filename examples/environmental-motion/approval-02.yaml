@@ -1,5 +1,5 @@
-approval_id: appr-plaza_sculpture_01-02
-shot_id: plaza_sculpture_01
+approval_id: appr-synthetic_object_01-02
+shot_id: synthetic_object_01
 request:
   provider: example-provider
   model: example-video-model
@@ -8,17 +8,17 @@ request:
   mode: image-to-video
 estimate:
   unit: usd
-  generation: 3.90
+  generation: 2.50
   additional: 0.0
-  total: 3.90
-  basis: 5 s x 0.78 usd/s from configs/providers.example.yaml (illustrative)
+  total: 2.50
+  basis: 5 s x 0.50 usd/s from configs/providers.example.yaml (illustrative)
 budget:
-  available: 50.0
-  remaining_spend_limit: 100.0
+  available: 40.0
+  remaining_spend_limit: 80.0
 approval:
   status: approved
   approved_attempts: 1
   approved_by: human
-  max_total: 4.20
-  statement: "Approved: one attempt for plaza_sculpture_01 (attempt 2), up to 4.20 USD. Single prompt change as in the retry plan."
-retry_of: run-plaza_sculpture_01-01
+  max_total: 3.00
+  statement: "Approved: one attempt for synthetic_object_01 (attempt 2), up to 3.00 USD. Single prompt change as in the retry plan."
+retry_of: run-synthetic_object_01-01

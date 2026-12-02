@@ -12,7 +12,7 @@ The production work behind this framework kept versioned prompts, generation rec
 | Was another paid attempt justified? | `retry_plan` and the next approval's `retry_of` |
 
 ## Historical record versus framework requirement
-**Historical production record:** generation runs behind the observations in this repository used third-party image-to-video services available at the time (for example, Seedance 2.0 4K through an API aggregator).
+**Historical production record:** the observations in this repository come from production runs that used third-party generation services available at the time.
 **Framework requirement:** none of that. Any provider that accepts an approved request and returns a file can sit behind the gate.
 
 Private records are not published, and no totals or success rates are derived from them.

@@ -23,7 +23,7 @@ A requested very small turn of a hero object became a large one that changed the
 | Loose lighting wording re-lit the scene | pin colour, brightness and direction to the first frame |
 | Empty foregrounds and empty interiors gained people | name each area as empty; one targeted change fixed edge entrants in one case, with new small defects the reviewer accepted |
 | Seated or small groups drifted away | give each group its own stay-in-place sentence |
-| Counts of similar objects (for example boats) were not held | do not promise counts from wording alone |
+| Counts of similar moving objects were not held | do not promise counts from wording alone |
 | First frames differed from the following frames | measure and trim them before looping or retiming |
-| A tool inferred a spatial error from 2D overlap | the reviewer corrected it: foreground planting hid the road |
+| A tool inferred a spatial error from 2D overlap | the reviewer corrected it: a foreground element hid the surface behind it |
 | A local repair shifted brightness after re-encoding | run an identity pass first: no edit must equal the normal export |

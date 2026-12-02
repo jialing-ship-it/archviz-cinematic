@@ -1,5 +1,5 @@
-shot_id: plaza_sculpture_01
-run_id: run-plaza_sculpture_01-01
+shot_id: synthetic_object_01
+run_id: run-synthetic_object_01-01
 technical_screen:
   status: pass
   report: screening-report.json
@@ -17,5 +17,5 @@ decision:
   decided_by: human
   retry_plan:
     single_change: Describe the exact pose and state that the sculpture is a rigid, motionless object.
-    estimate: {unit: usd, amount: 3.90}
+    estimate: {unit: usd, amount: 2.50}
     requires_new_approval: true

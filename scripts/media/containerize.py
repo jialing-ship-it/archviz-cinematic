@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fit a source render into a fixed generation canvas without stretching or cropping it, and invert that fit for delivery.
 
-  python -m scripts.media.containerize 3584 960                       # print both ffmpeg filters
+  python -m scripts.media.containerize 2800 900                       # synthetic example: print both ffmpeg filters
   python -m scripts.media.containerize --apply source.png container.png
 
 Wider than the canvas -> black bars top and bottom (letterbox). Narrower -> bars left and right (pillarbox).

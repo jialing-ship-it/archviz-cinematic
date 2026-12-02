@@ -21,7 +21,7 @@ import numpy as np
 
 from scripts.media.containerize import geometry
 
-SOURCE = (3584, 960)
+SOURCE = (2800, 900)       # synthetic, illustrative ultra-wide format
 SCENARIOS = ("steady", "object", "push_in", "stairs")
 
 

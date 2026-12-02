@@ -1,7 +1,7 @@
 {
-  "run_id": "run-transit_stairs_01-01",
-  "shot_id": "transit_stairs_01",
-  "approval_id": "appr-transit_stairs_01-01",
+  "run_id": "run-synthetic_stairs_01-01",
+  "shot_id": "synthetic_stairs_01",
+  "approval_id": "appr-synthetic_stairs_01-01",
   "attempt": 1,
   "request": {
     "provider": "example-provider",
@@ -15,14 +15,14 @@
     "version": 1,
     "sha256": "b3fd29b2b6e74cfbc8f2f4a5a9da1f13b2156e29573dce94430fff23d056c7ef"
   },
-  "source_sha256": "1cef27d3197e5cb248c02a8faccf4b2a577902f4e2e476de2f02c8a4a86ab0f4",
+  "source_sha256": "1af244f4b0ce8824e6288d7447b47054b16528834b51669515d4b4163ce8f452",
   "estimate": {
     "unit": "usd",
-    "amount": 3.9
+    "amount": 2.5
   },
   "charge": {
     "unit": "usd",
-    "amount": 3.92
+    "amount": 2.55
   },
   "status": "completed",
   "automatic_retries": 0,

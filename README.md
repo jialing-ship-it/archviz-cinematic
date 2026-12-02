@@ -65,7 +65,7 @@ flowchart TD
 ## Start from constraints
 
 ```yaml
-shot_id: arcade_facade_01
+shot_id: synthetic_facade_01
 intent:
   goal: controlled environmental motion with a locked camera
 protected:
@@ -92,20 +92,20 @@ risks:
 ## One approval, one attempt
 
 ```yaml
-approval_id: appr-arcade_facade_01-01
-shot_id: arcade_facade_01
+approval_id: appr-synthetic_facade_01-01
+shot_id: synthetic_facade_01
 request:
   provider: example-provider
   model: example-video-model
   duration_seconds: 5
   output_resolution: 3840x2160
   mode: image-to-video
-estimate: {unit: usd, generation: 3.90, additional: 0.0, total: 3.90}
+estimate: {unit: usd, generation: 2.50, additional: 0.0, total: 2.50}
 approval:
   status: approved
   approved_attempts: 1
   approved_by: human
-  max_total: 4.20
+  max_total: 3.00
 ```
 
 All values are illustrative. The [gate](scripts/preflight/gate.py) refuses a changed request, an estimate above the maximum, a reused approval, and any further attempt that is not backed by a human `retry` decision. Nothing in this repository submits a generation request.
@@ -197,4 +197,8 @@ The portfolio case covers creative direction, production decisions and commercia
 
 ## License
 
-Code, configuration and schemas: [MIT](LICENSE). Documentation and prompt templates: [CC BY 4.0](LICENSE-docs.md). No client-owned asset is included or licensed here.
+Copyright (c) 2026 Jialing Hu.
+
+- Code and software components (including schemas and configuration): [MIT](LICENSE).
+- Documentation, diagrams and original written materials: [CC BY 4.0](LICENSE-docs.md).
+- Client-owned and third-party materials are excluded. None are included, and no client-owned architectural work is licensed here.

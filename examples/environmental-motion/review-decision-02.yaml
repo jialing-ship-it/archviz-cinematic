@@ -1,5 +1,5 @@
-shot_id: plaza_sculpture_01
-run_id: run-plaza_sculpture_01-02
+shot_id: synthetic_object_01
+run_id: run-synthetic_object_01-02
 technical_screen:
   status: pass
   notes: Report omitted; the synthetic scenario is the same as attempt 1.

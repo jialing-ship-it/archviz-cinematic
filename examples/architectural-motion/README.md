@@ -2,7 +2,7 @@
 
 > **Synthetic example.** Modeled on a pattern seen in production work. The source and clips are drawings made by `scripts/media/make_synthetic_sample.py`; IDs, costs and verdicts are illustrative and are not copies of production records. The screening report is the real output of `scripts/qc/screen_clip.py` on the synthetic clip.
 
-The raw clip pushes in about 5 % where the brief allowed about 1 % (`screening-report.json`: fail). A human chooses **post_production**: the opening 33 frames are retimed to five seconds with ffmpeg motion interpolation. The new file is screened again (`screening-report-delivery.json`: flag, about 1.25 % scale change) and still needs human review.
+The raw clip pushes in about 5 % where the brief allowed about 1 % (`screening-report.json`: fail). A human chooses **post_production**: the opening 33 frames are retimed to five seconds with ffmpeg motion interpolation. The new file is screened again (`screening-report-delivery.json`: flag, about 1.2 % scale change) and still needs human review.
 
 Reproduce after `python -m scripts.media.make_synthetic_sample media/`:
 

@@ -1,5 +1,5 @@
-shot_id: arcade_facade_01
-run_id: run-arcade_facade_01-01
+shot_id: synthetic_facade_01
+run_id: run-synthetic_facade_01-01
 technical_screen:
   status: pass
   report: screening-report.json

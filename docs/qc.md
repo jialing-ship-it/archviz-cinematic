@@ -18,6 +18,6 @@ Watch in motion and judge: architectural integrity, semantic correctness, camera
 
 ## Reading evidence carefully
 - Sampled frames are not enough for stairs, walkways or dense crowds.
-- Overlap on screen is not contact in space: planting in front of a road hides what is behind it. Without depth evidence, record *unconfirmed*.
+- Overlap on screen is not contact in space: foreground elements hide what is behind them. Without depth evidence, record *unconfirmed*.
 - A resolution of 3840×2160 says nothing about native detail. Do not claim native 4K from the file alone.
 - When numbers and the reviewer's viewing disagree, investigate; the reviewer decides.

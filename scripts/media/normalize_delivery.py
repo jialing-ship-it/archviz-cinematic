@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Standardize a raw generated clip into a delivery file, leaving the raw file untouched.
 
-  python -m scripts.media.normalize_delivery raw.mp4 delivery.mp4 [--bar-height 566] [--frames 120]
+  python -m scripts.media.normalize_delivery raw.mp4 delivery.mp4 [--bar-height N] [--frames 120]
 
 Delivery: H.264 yuv420p, 24 fps, exact frame count, no audio. Refusals instead of guesses: an unexpected resolution is not
 silently rescaled, a short clip is not padded, an existing file is not overwritten. Standardization only: no stabilization,

@@ -7,7 +7,7 @@ delivery:
   codec: h264
   audio: false
 bars:
-  expected_height_px: null        # set for letterboxed sources, for example 566
+  expected_height_px: null        # set for letterboxed sources; 463 for the synthetic sample
   max_black_level: 8              # 0-255; allows slight encoder ringing next to the picture edge
 camera:
   skip_leading_frames: 6          # generated clips often settle during the first frames

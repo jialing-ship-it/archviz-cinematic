@@ -38,12 +38,12 @@ class Media(unittest.TestCase):
         return next(c["status"] for c in report["checks"] if c["check"] == check)
 
     def test_container_geometry_keeps_the_whole_picture(self):
-        wide, tall = containerize.geometry(3584, 960), containerize.geometry(1408, 960)
-        self.assertEqual((wide["fit"], wide["picture_height"], wide["bar_y"], wide["picture_share"]), ("letterbox", 1028, 566, 0.476))
-        self.assertEqual((tall["fit"], tall["picture_width"], tall["bar_x"], tall["picture_share"]), ("pillarbox", 3168, 336, 0.825))
+        wide, tall = containerize.geometry(2800, 900), containerize.geometry(1100, 900)          # synthetic formats
+        self.assertEqual((wide["fit"], wide["picture_height"], wide["bar_y"], wide["picture_share"]), ("letterbox", 1234, 463, 0.571))
+        self.assertEqual((tall["fit"], tall["picture_width"], tall["bar_x"], tall["picture_share"]), ("pillarbox", 2640, 600, 0.688))
 
     def test_screen_filter_returns_the_exact_source_format(self):
-        for w, h in ((3584, 960), (1408, 960)):
+        for w, h in ((2800, 900), (1100, 900)):
             g = containerize.geometry(w, h)
             out = self.dir / f"screen_{w}.png"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=gray:s=3840x2160:d=1", "-vf", g["screen_filter"],

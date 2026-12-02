@@ -10,7 +10,7 @@
     "duration_s": 5.0,
     "pix_fmt": "yuv420p",
     "audio_tracks": 0,
-    "bytes": 4296553
+    "bytes": 4938769
   },
   "checks": [
     {
@@ -46,27 +46,27 @@
     {
       "check": "letterbox_bars",
       "status": "pass",
-      "detail": "black in every frame: top 566 px, bottom 566 px, expected 566"
+      "detail": "black in every frame: top 462 px, bottom 462 px, expected 463"
     },
     {
       "check": "camera_drift",
       "status": "flag",
-      "detail": "max 3.51 px, mean 0.33 px against frame 6"
+      "detail": "max 1.88 px, mean 1.39 px against frame 6"
     },
     {
       "check": "regional_displacement",
       "status": "flag",
-      "detail": "largest by quadrant: {'top-left': 14.51, 'top-right': 12.3, 'bottom-left': 13.71, 'bottom-right': 11.96} px"
+      "detail": "largest by quadrant: {'top-left': 10.91, 'top-right': 10.06, 'bottom-left': 13.66, 'bottom-right': 12.22} px"
     },
     {
       "check": "flicker",
       "status": "pass",
-      "detail": "residual RMS 0.117, largest jump 0.348, mean luma 143.91 -> 143.86"
+      "detail": "residual RMS 0.128, largest jump 0.379, mean luma 143.24 -> 143.01"
     },
     {
       "check": "texture",
       "status": "pass",
-      "detail": "sharpness ratio last/first 0.92"
+      "detail": "sharpness ratio last/first 0.96"
     }
   ],
   "technical_status": "flag",

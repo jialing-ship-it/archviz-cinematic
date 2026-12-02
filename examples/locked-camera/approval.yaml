@@ -1,5 +1,5 @@
-approval_id: appr-arcade_facade_01-01
-shot_id: arcade_facade_01
+approval_id: appr-synthetic_facade_01-01
+shot_id: synthetic_facade_01
 request:
   provider: example-provider
   model: example-video-model
@@ -8,17 +8,17 @@ request:
   mode: image-to-video
 estimate:
   unit: usd
-  generation: 3.90
+  generation: 2.50
   additional: 0.0
-  total: 3.90
-  basis: 5 s x 0.78 usd/s from configs/providers.example.yaml (illustrative)
+  total: 2.50
+  basis: 5 s x 0.50 usd/s from configs/providers.example.yaml (illustrative)
 budget:
-  available: 50.0
-  remaining_spend_limit: 100.0
+  available: 40.0
+  remaining_spend_limit: 80.0
 approval:
   status: approved
   approved_attempts: 1
   approved_by: human
-  max_total: 4.20
-  statement: "Approved: one attempt for arcade_facade_01 (attempt 1), up to 4.20 USD."
+  max_total: 3.00
+  statement: "Approved: one attempt for synthetic_facade_01 (attempt 1), up to 3.00 USD."
 retry_of: null
