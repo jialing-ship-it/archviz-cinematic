@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review decision",
+  "description": "Technical screening informs the decision; a human makes it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["shot_id", "run_id", "technical_screen", "creative_review", "decision"],
+  "properties": {
+    "shot_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "technical_screen": {
+      "type": "object", "additionalProperties": false, "required": ["status"],
+      "properties": {"status": {"enum": ["pass", "flag", "fail"]}, "report": {"type": "string"}, "notes": {"type": "string"}}
+    },
+    "creative_review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reviewer", "full_motion_viewed", "architecture", "camera", "semantic_motion", "brief_fulfilled"],
+      "properties": {
+        "reviewer": {"const": "human"},
+        "full_motion_viewed": {"type": "boolean"},
+        "architecture": {"$ref": "#/$defs/verdict"},
+        "camera": {"$ref": "#/$defs/verdict"},
+        "semantic_motion": {"$ref": "#/$defs/verdict"},
+        "temporal_continuity": {"$ref": "#/$defs/verdict"},
+        "human_motion": {"$ref": "#/$defs/verdict"},
+        "mechanical_motion": {"$ref": "#/$defs/verdict"},
+        "reflections": {"$ref": "#/$defs/verdict"},
+        "lighting_continuity": {"$ref": "#/$defs/verdict"},
+        "material_fidelity": {"$ref": "#/$defs/verdict"},
+        "signage": {"$ref": "#/$defs/verdict"},
+        "brief_fulfilled": {"type": "boolean"},
+        "notes": {"type": "string"}
+      }
+    },
+    "decision": {
+      "type": "object", "additionalProperties": false, "required": ["status", "reason", "decided_by"],
+      "properties": {
+        "status": {"enum": ["accept", "retry", "drop", "post_production"]},
+        "reason": {"type": "string", "minLength": 10},
+        "decided_by": {"const": "human"},
+        "accepted_limitations": {"type": "array", "items": {"type": "string"}},
+        "retry_plan": {
+          "type": "object", "additionalProperties": false, "required": ["single_change", "estimate"],
+          "properties": {"single_change": {"type": "string", "minLength": 5},
+                         "estimate": {"type": "object", "required": ["unit", "amount"], "properties": {"unit": {"enum": ["usd", "credits"]}, "amount": {"type": "number"}}},
+                         "requires_new_approval": {"const": true}}
+        },
+        "post_plan": {"type": "string", "minLength": 10}
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"decision": {"properties": {"status": {"const": "accept"}}}}},
+     "then": {"properties": {"creative_review": {"properties": {"full_motion_viewed": {"const": true}}}}}},
+    {"if": {"properties": {"decision": {"properties": {"status": {"const": "retry"}}}}},
+     "then": {"properties": {"decision": {"required": ["retry_plan"]}}}},
+    {"if": {"properties": {"decision": {"properties": {"status": {"const": "post_production"}}}}},
+     "then": {"properties": {"decision": {"required": ["post_plan"]}}}}
+  ],
+  "$defs": {"verdict": {"enum": ["pass", "fail", "unconfirmed", "not_applicable"]}}
+}

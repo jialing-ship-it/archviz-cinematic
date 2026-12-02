@@ -1,0 +1,16 @@
+shot_id: plaza_sculpture_01
+run_id: run-plaza_sculpture_01-02
+technical_screen:
+  status: pass
+  notes: Report omitted; the synthetic scenario is the same as attempt 1.
+creative_review:
+  reviewer: human
+  full_motion_viewed: true
+  architecture: pass
+  camera: pass
+  semantic_motion: fail
+  brief_fulfilled: false
+decision:
+  status: drop
+  reason: The same semantic error survived the one targeted change; another paid attempt is not justified.
+  decided_by: human

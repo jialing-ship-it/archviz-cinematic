@@ -1,0 +1,83 @@
+{
+  "file": "synthetic_stairs.mp4",
+  "media": {
+    "codec": "h264",
+    "profile": "High",
+    "width": 3840,
+    "height": 2160,
+    "fps": 24.0,
+    "frames": 120,
+    "duration_s": 5.0,
+    "pix_fmt": "yuv420p",
+    "audio_tracks": 0,
+    "bytes": 1121601
+  },
+  "checks": [
+    {
+      "check": "resolution",
+      "status": "pass",
+      "detail": "3840x2160 (brief: 3840x2160)"
+    },
+    {
+      "check": "frame_rate",
+      "status": "pass",
+      "detail": "24.0 fps"
+    },
+    {
+      "check": "frame_count",
+      "status": "pass",
+      "detail": "120 decoded, 120 expected"
+    },
+    {
+      "check": "duration",
+      "status": "pass",
+      "detail": "5.0 s"
+    },
+    {
+      "check": "codec",
+      "status": "pass",
+      "detail": "h264 yuv420p"
+    },
+    {
+      "check": "audio",
+      "status": "pass",
+      "detail": "0 audio track(s)"
+    },
+    {
+      "check": "letterbox_bars",
+      "status": "pass",
+      "detail": "black in every frame: top 566 px, bottom 566 px, expected 566"
+    },
+    {
+      "check": "camera_drift",
+      "status": "pass",
+      "detail": "max 0.15 px, mean 0.08 px against frame 6"
+    },
+    {
+      "check": "regional_displacement",
+      "status": "pass",
+      "detail": "largest by quadrant: {'top-left': 0.0, 'top-right': 0.0, 'bottom-left': 0.52, 'bottom-right': 0.5} px"
+    },
+    {
+      "check": "flicker",
+      "status": "pass",
+      "detail": "residual RMS 0.002, largest jump 0.011, mean luma 143.06 -> 143.06"
+    },
+    {
+      "check": "texture",
+      "status": "pass",
+      "detail": "sharpness ratio last/first 1.00"
+    }
+  ],
+  "technical_status": "pass",
+  "human_review_required": true,
+  "review_focus": [
+    "architectural integrity",
+    "semantic correctness",
+    "camera behaviour",
+    "temporal continuity",
+    "human motion",
+    "faces and limbs"
+  ],
+  "note": "Technical screening can flag anomalies, but it does not replace full-motion human review."
+}

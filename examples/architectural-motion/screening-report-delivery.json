@@ -1,0 +1,81 @@
+{
+  "file": "synthetic_push_in_retimed.mp4",
+  "media": {
+    "codec": "h264",
+    "profile": "High",
+    "width": 3840,
+    "height": 2160,
+    "fps": 24.0,
+    "frames": 120,
+    "duration_s": 5.0,
+    "pix_fmt": "yuv420p",
+    "audio_tracks": 0,
+    "bytes": 4296553
+  },
+  "checks": [
+    {
+      "check": "resolution",
+      "status": "pass",
+      "detail": "3840x2160 (brief: 3840x2160)"
+    },
+    {
+      "check": "frame_rate",
+      "status": "pass",
+      "detail": "24.0 fps"
+    },
+    {
+      "check": "frame_count",
+      "status": "pass",
+      "detail": "120 decoded, 120 expected"
+    },
+    {
+      "check": "duration",
+      "status": "pass",
+      "detail": "5.0 s"
+    },
+    {
+      "check": "codec",
+      "status": "pass",
+      "detail": "h264 yuv420p"
+    },
+    {
+      "check": "audio",
+      "status": "pass",
+      "detail": "0 audio track(s)"
+    },
+    {
+      "check": "letterbox_bars",
+      "status": "pass",
+      "detail": "black in every frame: top 566 px, bottom 566 px, expected 566"
+    },
+    {
+      "check": "camera_drift",
+      "status": "flag",
+      "detail": "max 3.51 px, mean 0.33 px against frame 6"
+    },
+    {
+      "check": "regional_displacement",
+      "status": "flag",
+      "detail": "largest by quadrant: {'top-left': 14.51, 'top-right': 12.3, 'bottom-left': 13.71, 'bottom-right': 11.96} px"
+    },
+    {
+      "check": "flicker",
+      "status": "pass",
+      "detail": "residual RMS 0.117, largest jump 0.348, mean luma 143.91 -> 143.86"
+    },
+    {
+      "check": "texture",
+      "status": "pass",
+      "detail": "sharpness ratio last/first 0.92"
+    }
+  ],
+  "technical_status": "flag",
+  "human_review_required": true,
+  "review_focus": [
+    "architectural integrity",
+    "semantic correctness",
+    "camera behaviour",
+    "temporal continuity"
+  ],
+  "note": "Technical screening can flag anomalies, but it does not replace full-motion human review."
+}

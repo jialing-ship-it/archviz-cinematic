@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Run record",
+  "description": "One record per generation attempt, successful or not. Raw output and delivery file are tracked separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "shot_id", "approval_id", "attempt", "request", "prompt", "source_sha256", "estimate", "charge", "status", "outputs", "post_production"],
+  "properties": {
+    "run_id": {"type": "string", "minLength": 3},
+    "shot_id": {"type": "string"},
+    "approval_id": {"type": "string"},
+    "attempt": {"type": "integer", "minimum": 1},
+    "created": {"type": "string"},
+    "request": {
+      "type": "object", "required": ["provider", "model", "duration_seconds", "output_resolution", "mode"],
+      "properties": {"provider": {"type": "string"}, "model": {"type": "string"}, "duration_seconds": {"type": "number"},
+                     "output_resolution": {"type": "string"}, "mode": {"type": "string"}}
+    },
+    "prompt": {"type": "object", "required": ["file", "version"], "properties": {"file": {"type": "string"}, "version": {"type": "integer"}, "sha256": {"type": "string"}}},
+    "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "estimate": {"$ref": "#/$defs/money"},
+    "charge": {
+      "description": "What the provider actually charged. amount is null while unknown; never assume an unreported charge is zero.",
+      "type": "object", "additionalProperties": false, "required": ["unit", "amount"],
+      "properties": {"unit": {"enum": ["usd", "credits"]}, "amount": {"type": ["number", "null"], "minimum": 0}}
+    },
+    "status": {"enum": ["completed", "failed", "rejected", "cancelled", "unknown"]},
+    "automatic_retries": {"const": 0},
+    "outputs": {
+      "type": "object", "additionalProperties": false, "required": ["raw", "delivery"],
+      "properties": {"raw": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/media"}]}, "delivery": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/media"}]}}
+    },
+    "post_production": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["method", "description", "changes_generated_pixels"],
+        "properties": {"method": {"enum": ["standardize", "retime", "optical_flow", "composite", "source_blend", "grade", "other"]},
+                       "description": {"type": "string", "minLength": 5}, "changes_generated_pixels": {"type": "boolean"}}
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "money": {
+      "type": "object", "additionalProperties": false, "required": ["unit", "amount"],
+      "properties": {"unit": {"enum": ["usd", "credits"]}, "amount": {"type": "number", "minimum": 0}}
+    },
+    "media": {
+      "type": "object", "additionalProperties": false, "required": ["file", "width", "height", "fps", "frames", "codec", "audio_tracks"],
+      "properties": {"file": {"type": "string"}, "width": {"type": "integer"}, "height": {"type": "integer"}, "fps": {"type": "number"},
+                     "frames": {"type": "integer"}, "codec": {"type": "string"}, "audio_tracks": {"type": "integer"}, "sha256": {"type": "string"}}
+    }
+  }
+}

@@ -1,0 +1,35 @@
+shot_id: arcade_facade_01
+version: 1
+intent:
+  goal: controlled environmental motion with a locked camera
+source:
+  file: synthetic_container.png
+  width: 3840
+  height: 2160
+  sha256: 1cef27d3197e5cb248c02a8faccf4b2a577902f4e2e476de2f02c8a4a86ab0f4
+  prepared_by: synthetic drawing, letterboxed from an ultra-wide 3584x960 canvas
+protected:
+  - architectural geometry
+  - camera composition
+  - facade proportions
+  - signage
+  - material relationships
+allowed_motion:
+  - vegetation
+  - reflections
+  - existing pedestrians
+camera:
+  behavior: locked
+lighting:
+  behavior: preserve
+risks:
+  - facade deformation
+  - lettering mutation
+  - new pedestrians
+  - camera drift
+delivery:
+  width: 3840
+  height: 2160
+  fps: 24
+  duration_seconds: 5
+  audio: false

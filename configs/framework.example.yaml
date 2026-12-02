@@ -1,0 +1,12 @@
+# Production rules the tools enforce. Changing them is a deliberate production decision.
+approval:
+  attempts_per_approval: 1        # one approval buys one paid attempt
+  automatic_retry: false          # a failed or rejected attempt never authorizes another
+  approver: human
+review:
+  require_full_motion_view_to_accept: true
+budget:
+  headroom_factor: 1.2            # available budget must exceed the estimate by this factor when it is known
+records:
+  keep_raw_output_unmodified: true
+  separate_units: [usd, credits]  # never summed, never converted into each other

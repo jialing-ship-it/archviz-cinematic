@@ -1,0 +1,23 @@
+# Technical screening thresholds. They flag a clip for attention; they never accept it.
+delivery:
+  width: 3840
+  height: 2160
+  fps: 24
+  duration_seconds: 5
+  codec: h264
+  audio: false
+bars:
+  expected_height_px: null        # set for letterboxed sources, for example 566
+  max_black_level: 8              # 0-255; allows slight encoder ringing next to the picture edge
+camera:
+  skip_leading_frames: 6          # generated clips often settle during the first frames
+  drift_pass_px: 1.5              # in delivery pixels, against the first analysed frame
+  drift_warn_px: 4.0
+flicker:
+  residual_rms_warn: 0.6          # luma levels, after removing the slow trend
+  max_jump_warn: 2.0
+texture:
+  min_sharpness_ratio: 0.75       # last analysed frame / first analysed frame
+source_fidelity:
+  redrawn_first_frame_mean_abs_diff: 8.0
+  oversharpen_ratio: 1.5

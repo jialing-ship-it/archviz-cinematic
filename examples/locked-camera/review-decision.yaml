@@ -1,0 +1,20 @@
+shot_id: arcade_facade_01
+run_id: run-arcade_facade_01-01
+technical_screen:
+  status: pass
+  report: screening-report.json
+creative_review:
+  reviewer: human
+  full_motion_viewed: true
+  architecture: pass
+  camera: pass
+  semantic_motion: pass
+  temporal_continuity: pass
+  lighting_continuity: pass
+  material_fidelity: pass
+  signage: pass
+  brief_fulfilled: true
+decision:
+  status: accept
+  reason: The camera stays locked and only the permitted elements move.
+  decided_by: human

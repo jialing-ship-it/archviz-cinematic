@@ -1,0 +1,23 @@
+# Provider/model settings are data, so production criteria do not depend on any one vendor.
+# These entries are placeholders. This repository contains no submission adapter: writing one is the integrator's job.
+providers:
+  example-provider:
+    model: example-video-model
+    billing:
+      unit: usd
+      pricing: per_second
+      rate: 0.78                  # illustrative value, not a quote
+    limits:
+      resolutions: ["3840x2160", "1920x1080"]
+      durations_seconds: [4, 5, 6, 8, 10]
+      aspect_ratios: ["16:9"]
+  example-credit-provider:
+    model: example-video-model-b
+    billing:
+      unit: credits
+      pricing: per_second
+      rate: 20                    # illustrative credits per second, unrelated to any real tariff
+    limits:
+      resolutions: ["3840x2160"]
+      durations_seconds: [5, 10]
+      aspect_ratios: ["16:9"]

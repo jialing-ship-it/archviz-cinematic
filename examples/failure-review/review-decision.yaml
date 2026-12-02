@@ -1,0 +1,19 @@
+shot_id: transit_stairs_01
+run_id: run-transit_stairs_01-01
+technical_screen:
+  status: pass
+  report: screening-report.json
+creative_review:
+  reviewer: human
+  full_motion_viewed: true
+  architecture: pass
+  camera: pass
+  semantic_motion: fail
+  human_motion: fail
+  mechanical_motion: fail
+  brief_fulfilled: false
+  notes: Riders travel while the treads stay still.
+decision:
+  status: drop
+  reason: Mechanical-motion failure of a kind that prompt wording has not controlled before; another paid attempt is not justified.
+  decided_by: human

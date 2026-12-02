@@ -1,0 +1,21 @@
+shot_id: plaza_sculpture_01
+run_id: run-plaza_sculpture_01-01
+technical_screen:
+  status: pass
+  report: screening-report.json
+creative_review:
+  reviewer: human
+  full_motion_viewed: true
+  architecture: pass
+  camera: pass
+  semantic_motion: fail
+  brief_fulfilled: false
+  notes: The sculpture is a static object and changed pose. Screening cannot know this.
+decision:
+  status: retry
+  reason: Unintended motion in a protected object; one targeted prompt change is worth one more attempt.
+  decided_by: human
+  retry_plan:
+    single_change: Describe the exact pose and state that the sculpture is a rigid, motionless object.
+    estimate: {unit: usd, amount: 3.90}
+    requires_new_approval: true

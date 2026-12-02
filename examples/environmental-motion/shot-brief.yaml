@@ -1,0 +1,31 @@
+shot_id: plaza_sculpture_01
+version: 1
+intent:
+  goal: gentle foliage motion while a decorative sculpture stays still
+source:
+  file: synthetic_container.png
+  width: 3840
+  height: 2160
+  sha256: 1cef27d3197e5cb248c02a8faccf4b2a577902f4e2e476de2f02c8a4a86ab0f4
+  prepared_by: synthetic drawing, letterboxed from an ultra-wide 3584x960 canvas
+protected:
+  - architectural geometry
+  - camera composition
+  - the decorative sculpture, which is a static object
+  - paving layout
+allowed_motion:
+  - vegetation
+camera:
+  behavior: locked
+lighting:
+  behavior: preserve
+risks:
+  - static decorative objects being animated
+  - camera drift
+  - new objects
+delivery:
+  width: 3840
+  height: 2160
+  fps: 24
+  duration_seconds: 5
+  audio: false

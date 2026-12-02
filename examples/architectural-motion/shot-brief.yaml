@@ -1,0 +1,30 @@
+shot_id: hero_object_01
+version: 1
+intent:
+  goal: a very small, slow push toward a hero object
+source:
+  file: synthetic_container.png
+  width: 3840
+  height: 2160
+  sha256: 1cef27d3197e5cb248c02a8faccf4b2a577902f4e2e476de2f02c8a4a86ab0f4
+  prepared_by: synthetic drawing, letterboxed from an ultra-wide 3584x960 canvas
+protected:
+  - architectural form
+  - material relationships
+  - background tone
+allowed_motion:
+  - a slow, very small camera push
+camera:
+  behavior: move
+  description: a push of about one percent over five seconds
+lighting:
+  behavior: preserve
+risks:
+  - named camera moves coming out far larger than asked
+  - invented geometry
+delivery:
+  width: 3840
+  height: 2160
+  fps: 24
+  duration_seconds: 5
+  audio: false

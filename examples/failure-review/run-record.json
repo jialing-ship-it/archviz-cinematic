@@ -1,0 +1,43 @@
+{
+  "run_id": "run-transit_stairs_01-01",
+  "shot_id": "transit_stairs_01",
+  "approval_id": "appr-transit_stairs_01-01",
+  "attempt": 1,
+  "request": {
+    "provider": "example-provider",
+    "model": "example-video-model",
+    "duration_seconds": 5,
+    "output_resolution": "3840x2160",
+    "mode": "image-to-video"
+  },
+  "prompt": {
+    "file": "prompt-v01.md",
+    "version": 1,
+    "sha256": "b3fd29b2b6e74cfbc8f2f4a5a9da1f13b2156e29573dce94430fff23d056c7ef"
+  },
+  "source_sha256": "1cef27d3197e5cb248c02a8faccf4b2a577902f4e2e476de2f02c8a4a86ab0f4",
+  "estimate": {
+    "unit": "usd",
+    "amount": 3.9
+  },
+  "charge": {
+    "unit": "usd",
+    "amount": 3.92
+  },
+  "status": "completed",
+  "automatic_retries": 0,
+  "outputs": {
+    "raw": {
+      "file": "synthetic_stairs.mp4",
+      "width": 3840,
+      "height": 2160,
+      "fps": 24.0,
+      "frames": 120,
+      "codec": "h264",
+      "audio_tracks": 0
+    },
+    "delivery": null
+  },
+  "post_production": [],
+  "notes": "No delivery file: the attempt was dropped."
+}

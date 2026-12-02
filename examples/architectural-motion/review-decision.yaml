@@ -1,0 +1,18 @@
+shot_id: hero_object_01
+run_id: run-hero_object_01-01
+technical_screen:
+  status: fail
+  report: screening-report.json
+  notes: Camera motion far above the brief in the raw clip.
+creative_review:
+  reviewer: human
+  full_motion_viewed: true
+  architecture: pass
+  camera: fail
+  semantic_motion: pass
+  brief_fulfilled: false
+decision:
+  status: post_production
+  reason: The motion is excessive but the opening segment is usable; finishing in post is cheaper and more predictable than regenerating.
+  decided_by: human
+  post_plan: Retime the opening segment to the full duration, screen the new file again and review it in motion.

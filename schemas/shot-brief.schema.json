@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shot brief",
+  "description": "Generative motion starts from constraints: what is protected, what may move, and what the camera does.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["shot_id", "version", "intent", "source", "protected", "allowed_motion", "camera", "lighting", "risks"],
+  "properties": {
+    "shot_id": {"type": "string", "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"},
+    "version": {"type": "integer", "minimum": 1},
+    "intent": {
+      "type": "object", "additionalProperties": false, "required": ["goal"],
+      "properties": {"goal": {"type": "string", "minLength": 5}}
+    },
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["file", "width", "height"],
+      "properties": {
+        "file": {"type": "string", "minLength": 1},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "prepared_by": {"type": "string", "description": "How the source was prepared before animation, if it was."}
+      }
+    },
+    "protected": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 2}},
+    "allowed_motion": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 2}},
+    "camera": {
+      "type": "object", "additionalProperties": false, "required": ["behavior"],
+      "properties": {
+        "behavior": {"enum": ["locked", "move"]},
+        "description": {"type": "string"}
+      },
+      "if": {"properties": {"behavior": {"const": "move"}}},
+      "then": {"required": ["description"]}
+    },
+    "lighting": {
+      "type": "object", "additionalProperties": false, "required": ["behavior"],
+      "properties": {"behavior": {"enum": ["preserve", "change"]}, "description": {"type": "string"}},
+      "if": {"properties": {"behavior": {"const": "change"}}},
+      "then": {"required": ["description"]}
+    },
+    "risks": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 2}},
+    "delivery": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "width": {"type": "integer"}, "height": {"type": "integer"}, "fps": {"type": "number"},
+        "duration_seconds": {"type": "number"}, "audio": {"type": "boolean"}
+      }
+    }
+  }
+}

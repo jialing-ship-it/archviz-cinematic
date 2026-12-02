@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generation approval",
+  "description": "One human approval buys exactly one paid generation attempt for one shot with one request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["approval_id", "shot_id", "request", "estimate", "approval"],
+  "properties": {
+    "approval_id": {"type": "string", "minLength": 6},
+    "shot_id": {"type": "string"},
+    "request": {"$ref": "#/$defs/request"},
+    "estimate": {
+      "type": "object", "additionalProperties": false, "required": ["unit", "generation", "additional", "total"],
+      "properties": {
+        "unit": {"enum": ["usd", "credits"]},
+        "generation": {"type": "number", "minimum": 0},
+        "additional": {"type": "number", "minimum": 0},
+        "total": {"type": "number", "minimum": 0},
+        "basis": {"type": "string"}
+      }
+    },
+    "budget": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "available": {"type": ["number", "null"]},
+        "remaining_spend_limit": {"type": ["number", "null"]}
+      }
+    },
+    "approval": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "approved_attempts", "approved_by", "max_total"],
+      "properties": {
+        "status": {"enum": ["requested", "approved", "declined"]},
+        "approved_attempts": {"const": 1},
+        "approved_by": {"const": "human"},
+        "max_total": {"type": "number", "minimum": 0},
+        "statement": {"type": "string"}
+      }
+    },
+    "retry_of": {"type": ["string", "null"], "description": "run_id of the attempt a human decided to retry; null for a first attempt."}
+  },
+  "$defs": {
+    "request": {
+      "type": "object", "additionalProperties": false,
+      "required": ["provider", "model", "duration_seconds", "output_resolution", "mode"],
+      "properties": {
+        "provider": {"type": "string"},
+        "model": {"type": "string"},
+        "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "output_resolution": {"type": "string", "pattern": "^[0-9]+x[0-9]+$"},
+        "mode": {"type": "string"}
+      }
+    }
+  }
+}

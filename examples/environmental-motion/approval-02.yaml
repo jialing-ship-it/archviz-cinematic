@@ -1,0 +1,24 @@
+approval_id: appr-plaza_sculpture_01-02
+shot_id: plaza_sculpture_01
+request:
+  provider: example-provider
+  model: example-video-model
+  duration_seconds: 5
+  output_resolution: 3840x2160
+  mode: image-to-video
+estimate:
+  unit: usd
+  generation: 3.90
+  additional: 0.0
+  total: 3.90
+  basis: 5 s x 0.78 usd/s from configs/providers.example.yaml (illustrative)
+budget:
+  available: 50.0
+  remaining_spend_limit: 100.0
+approval:
+  status: approved
+  approved_attempts: 1
+  approved_by: human
+  max_total: 4.20
+  statement: "Approved: one attempt for plaza_sculpture_01 (attempt 2), up to 4.20 USD. Single prompt change as in the retry plan."
+retry_of: run-plaza_sculpture_01-01
