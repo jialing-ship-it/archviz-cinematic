@@ -12,9 +12,9 @@ __pycache__/
 .DS_Store
 
 # media and run outputs are never committed; examples ship records only
-media/
-output/
-work/
+/media/
+/output/
+/work/
 *.mp4
 *.mov
 *.png
